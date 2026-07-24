@@ -1,0 +1,236 @@
+/* RESET DE ESTILOS BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-naranja: #E05326;
+    --color-azul: #1D7BBF;
+    --color-verde: #6CA325;
+    --color-negro: #1A1A1A;
+    --color-gris-claro: #F5F5F5;
+    --fuente-principal: 'Montserrat', sans-serif;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* HERO SECTION */
+.hero {
+    background-image: url('img/baneer.webp'); /* Imagen de fondo oscura con la carne/futbolistas */
+     background-size: cover;       /* Fuerza a la imagen a cubrir TODO el ancho y alto */
+    background-position: center;  /* Centra la imagen para que no se corte mal */
+    background-repeat: no-repeat; /* Evita que la imagen se duplique */
+    min-height: 80vh;             /* Aumenta la altura para que se vea más imponente */
+    width: 100vw;                 /* Fuerza el ancho total de la pantalla */
+    position: relative;
+}
+
+.hero-overlay {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)); /* Oscurece el fondo */
+    width: 100%;
+    height: 100%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-logo {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+.hero-lema {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-lema span {
+    font-weight: 900;
+    font-size: 1.8rem;
+}
+
+/* SECCIÓN INFORMACIÓN (3 Columnas en Escritorio) */
+.info-section {
+    padding: 60px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+@media (min-width: 768px) {
+    .info-section {
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+    }
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.info-block.centro {
+    align-items: center;
+    justify-content: center;
+}
+
+h2 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #000000;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* Paleta de colores */
+.colores-wrapper {
+    display: flex;
+    gap: 12px;
+}
+
+.circulo-color {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.naranja { background-color: var(--color-naranja); }
+.azul { background-color: var(--color-azul); }
+.verde { background-color: var(--color-verde); }
+.negro { background-color: var(--color-negro); }
+
+/* Tipografía */
+.tipo-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.tipo-origen {
+    font-weight: 900;
+    font-size: 1.5rem;
+}
+
+.tipo-montserrat {
+    font-weight: 700;
+}
+
+.tipo-montserrat span {
+    font-weight: 400;
+    color: #666666;
+}
+
+/* Logo circular del centro */
+.logo-circular {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+}
+
+/* Pilares */
+.pilares-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pilar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.pilar-icono {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.pilar-titulo {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.txt-naranja { color: var(--color-naranja); }
+.txt-azul { color: var(--color-azul); }
+.txt-verde { color: var(--color-verde); }
+
+/* Lema Banner */
+.lema-banner {
+    background-color: var(--color-negro);
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.lema-banner .itálico {
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* SECCIÓN MERCHANDISING (Galería Grid de 5 Columnas) */
+.merch-section {
+    background-color: var(--color-gris-claro);
+    padding: 40px 0;
+}
+
+.merch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .merch-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.merch-item {
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.merch-item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
