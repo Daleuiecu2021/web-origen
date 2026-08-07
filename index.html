@@ -1,103 +1,724 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Origen Fest | Comida, Música y Deporte</title>
-    <!-- Importación de Fuente Montserrat -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <!-- Vinculación del CSS -->
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origen Fest — Comida, Música y Deporte que unen a Ecuador</title>
+<meta name="description" content="Origen Fest: el festival que celebra la gastronomía, la música y el deporte que unen a Ecuador. ¡Vive la experiencia!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-400.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-600.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-700.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-800.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/montserrat@latest/latin-900.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/permanent-marker@latest/latin-400.min.css">
+<style>
+:root{
+  --orange:#F1561C; --orange-2:#ff7a3c;
+  --blue:#0E7DC2;  --blue-2:#38a7ef;
+  --green:#74A12D; --green-2:#9cc94e;
+  --ink:#0d0d0d; --ink-2:#161616; --ink-3:#1f1f1f;
+  --paper:#F1EEE7; --paper-2:#e7e2d8;
+  --white:#ffffff; --gray:#9a9a9a;
+  --font-body:'Montserrat',sans-serif;
+  --font-brush:'Permanent Marker',cursive;
+  --brush-orange:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 60' preserveAspectRatio='none'><path d='M10 30 C 14 12 44 6 74 9 C 114 13 172 5 206 12 C 217 15 219 26 214 38 C 209 50 180 54 140 52 C 100 50 52 56 24 50 C 10 47 6 40 10 30 Z' fill='%23F1561C'/></svg>");
+  --brush-stroke:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'><path d='M4 9 C 30 4 60 4 80 8 C 110 12 140 10 156 6' stroke='%23F1561C' stroke-width='6' fill='none' stroke-linecap='round'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--font-body);background:var(--ink);color:var(--white);overflow-x:hidden}
+::selection{background:var(--orange);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--orange),var(--blue),var(--green));border-radius:8px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{line-height:1.1}
+section{position:relative}
+
+/* ===== Progress bar ===== */
+#progressBar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:1200;background:linear-gradient(90deg,var(--orange),var(--blue),var(--green))}
+
+/* ===== Navbar ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,4vw,3rem);transition:background .4s,box-shadow .4s,padding .4s}
+#navbar.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.45);padding:.6rem clamp(1rem,4vw,3rem)}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-brush);font-size:1.35rem;letter-spacing:.04em;color:#fff}
+.brand img{height:46px;width:auto;mix-blend-mode:screen;filter:drop-shadow(0 4px 12px rgba(241,86,28,.4))}
+.brand b{color:var(--orange);font-weight:400}
+#menu{display:flex;gap:clamp(.9rem,2vw,1.8rem);align-items:center}
+#menu a{font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#e8e8e8;position:relative;padding:.4rem 0}
+#menu a::after{content:'';position:absolute;left:0;bottom:0;width:0%;height:3px;border-radius:3px;background:var(--orange);transition:width .35s}
+#menu a:nth-child(2)::after{background:var(--blue)}
+#menu a:nth-child(3)::after{background:var(--green)}
+#menu a:hover::after{width:100%}
+.nav-cta{font-size:.78rem;padding:.7rem 1.25rem}
+#burger{display:none;background:none;border:none;cursor:pointer;width:42px;height:38px;position:relative;z-index:1102}
+#burger span{position:absolute;left:6px;right:6px;height:3px;border-radius:3px;background:#fff;transition:.4s}
+#burger span:nth-child(1){top:10px}#burger span:nth-child(2){top:18px}#burger span:nth-child(3){top:26px}
+#burger.open span:nth-child(1){top:18px;transform:rotate(45deg);background:var(--orange)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){top:18px;transform:rotate(-45deg);background:var(--orange)}
+#backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.4s;z-index:1099}
+#backdrop.show{opacity:1;pointer-events:auto}
+
+/* ===== Hero ===== */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:120px 1.2rem 70px}
+.hero-bg{position:absolute;inset:0;background:url('https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/179d9d22c-f01b-49a5-a4e6-469b88ebc30e.png') center/cover no-repeat;animation:heroZoom 20s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,9,.82),rgba(6,6,9,.55) 45%,rgba(8,8,10,.94))}
+#embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ember{position:absolute;bottom:-12px;border-radius:50%;filter:blur(.5px);box-shadow:0 0 8px 1px rgba(241,86,28,.55)}
+.hero-content{position:relative;z-index:2;max-width:960px;width:100%}
+.logo-lockup{display:flex;flex-direction:column;align-items:center}
+.emblem{width:min(400px,66vw);mix-blend-mode:screen;filter:drop-shadow(0 14px 40px rgba(241,86,28,.35))}
+.hero-title{margin-top:clamp(-46px,-6vw,-22px)}
+.t-origen{display:block;font-family:var(--font-brush);font-weight:400;color:#fff;font-size:clamp(3.2rem,10vw,6.8rem);letter-spacing:.02em;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.t-origen .ch{display:inline-block}
+.t-fest{display:inline-block;font-family:var(--font-brush);color:var(--orange);font-size:clamp(1.9rem,6vw,4rem);transform:rotate(-2deg);position:relative;margin-top:.1em}
+.t-fest .ch{display:inline-block}
+.t-fest::before,.t-fest::after{content:'';position:absolute;top:55%;width:clamp(26px,6vw,64px);height:5px;background:#fff;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.t-fest::before{left:calc(-1*clamp(34px,7vw,80px));transform:rotate(-6deg)}
+.t-fest::after{right:calc(-1*clamp(34px,7vw,80px));transform:rotate(6deg)}
+.tagline{margin-top:1.4rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(.82rem,2.4vw,1.15rem)}
+.tagline .tg{display:inline-block}
+.c-orange{color:var(--orange)} .c-blue{color:var(--blue-2)} .c-green{color:var(--green-2)}
+.tagline .tg-last{color:#fff;display:block;margin-top:.35em;letter-spacing:.24em}
+.tricolor{display:flex;gap:4px;justify-content:center;margin:1.1rem auto 0;width:150px}
+.tricolor i{height:4px;flex:1;border-radius:4px}
+.tricolor i:nth-child(1){background:var(--orange)}
+.tricolor i:nth-child(2){background:var(--blue)}
+.tricolor i:nth-child(3){background:var(--green)}
+.hero-meta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);backdrop-filter:blur(6px);border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.08em}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.hero-stats{display:flex;justify-content:center;gap:clamp(1.4rem,5vw,4rem);flex-wrap:wrap;margin-top:3rem}
+.stat b{display:block;font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900}
+.stat:nth-child(1) b{color:var(--orange)} .stat:nth-child(2) b{color:var(--blue-2)}
+.stat:nth-child(3) b{color:var(--green-2)} .stat:nth-child(4) b{color:#fff}
+.stat span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#c9c9c9;font-weight:700}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px;display:flex;justify-content:center}
+.scroll-hint::before{content:'';width:4px;height:9px;background:var(--orange);border-radius:4px;margin-top:7px;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* ===== Buttons ===== */
+.btn{font-family:var(--font-body);font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1rem 2rem;border-radius:12px;display:inline-flex;align-items:center;gap:.55rem;font-size:.85rem;cursor:pointer;border:none;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;user-select:none}
+.btn-primary{background:linear-gradient(120deg,var(--orange),var(--orange-2));color:#fff;box-shadow:0 10px 26px rgba(241,86,28,.35)}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 36px rgba(241,86,28,.55)}
+.btn-primary::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s}
+.btn-primary:hover::after{left:130%}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--green-2);color:var(--green-2);transform:translateY(-3px)}
+.btn-blue{background:linear-gradient(120deg,var(--blue),var(--blue-2));color:#fff;box-shadow:0 10px 26px rgba(14,125,194,.35)}
+.btn-blue:hover{transform:translateY(-3px)}
+
+/* ===== Marquee ===== */
+.marquee{overflow:hidden;background:#0a0a0a;padding:1rem 0;border-top:3px solid;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--orange),var(--blue),var(--green)) 1;position:relative;z-index:4}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;gap:2.6rem;padding-right:2.6rem}
+.mq-group b{font-family:var(--font-brush);font-weight:400;font-size:1.15rem;letter-spacing:.06em;white-space:nowrap}
+.mq-group i{color:#3c3c3c;font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ===== Section base ===== */
+.section{padding:clamp(4.5rem,9vw,7.5rem) clamp(1.2rem,5vw,4rem)}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:.7rem;font-size:.78rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.kicker::before{content:'';width:34px;height:3px;border-radius:3px;background:currentColor}
+.sec-title{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;text-transform:uppercase;letter-spacing:.01em;margin:.5rem 0 .4rem}
+.sec-title .brush{position:relative;display:inline-block}
+.sec-title .brush::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:12px;background:var(--brush-stroke) center/100% 100% no-repeat}
+
+/* ===== Concepto ===== */
+#concepto{background:var(--paper);color:var(--ink)}
+.concept-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+#concepto .kicker{color:var(--orange)}
+#concepto p.lead{font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.85;color:#3c3a36;margin:1.2rem 0 1.4rem;font-weight:600}
+.check-list{list-style:none;display:grid;gap:.85rem;margin-top:1.4rem}
+.check-list li{display:flex;gap:.8rem;align-items:flex-start;font-weight:700;color:#242220}
+.check-list li i{font-style:normal;width:26px;height:26px;min-width:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:.8rem;margin-top:2px}
+.li-o i{background:var(--orange)} .li-b i{background:var(--blue)} .li-g i{background:var(--green)}
+.concept-visual{position:relative}
+.cv-main{border-radius:22px;overflow:hidden;border:5px solid var(--ink);box-shadow:14px 14px 0 var(--orange);transform:rotate(1.5deg);transition:transform .5s,box-shadow .5s}
+.cv-main:hover{transform:rotate(0deg) scale(1.02);box-shadow:10px 10px 0 var(--blue)}
+.cv-main img{width:100%;height:clamp(300px,38vw,460px);object-fit:cover;transition:transform .8s}
+.cv-main:hover img{transform:scale(1.07)}
+.cv-float{position:absolute;width:clamp(110px,14vw,170px);border-radius:16px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.cv-float img{height:100%;object-fit:cover}
+.cv-f1{top:-34px;right:-14px;transform:rotate(6deg);height:clamp(90px,11vw,130px);animation:bob 5s ease-in-out infinite alternate}
+.cv-f2{bottom:-34px;left:-14px;transform:rotate(-6deg);height:clamp(90px,11vw,130px);animation:bob 6s .6s ease-in-out infinite alternate-reverse}
+@keyframes bob{from{translate:0 0}to{translate:0 -12px}}
+.cv-badge{position:absolute;top:-24px;left:-20px;background:var(--ink);color:#fff;font-family:var(--font-brush);padding:.7rem 1.1rem;border-radius:14px;transform:rotate(-8deg);font-size:1rem;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.cv-badge em{color:var(--orange);font-style:normal}
+
+/* ===== Pilares ===== */
+#pilares{background:var(--ink-2)}
+#pilares .head{text-align:center;max-width:640px;margin:0 auto 3.6rem}
+#pilares .kicker{color:var(--blue-2)}
+#pilares .sub{color:var(--gray);font-weight:600;line-height:1.7}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,2.2rem)}
+.p-card{--acc:var(--orange);background:var(--ink-3);border:1px solid #2c2c2c;border-radius:20px;overflow:hidden;position:relative;transition:transform .45s,box-shadow .45s,border-color .45s}
+.p-card.pc-o{--acc:var(--orange)} .p-card.pc-b{--acc:var(--blue)} .p-card.pc-g{--acc:var(--green)}
+.p-card:hover{transform:translateY(-12px);border-color:var(--acc);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+.p-card .p-img{height:210px;overflow:hidden;position:relative}
+.p-card .p-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--ink-3));}
+.p-card .p-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.p-card:hover .p-img img{transform:scale(1.1)}
+.p-icon{position:absolute;left:50%;transform:translate(-50%,-50%);top:210px;width:70px;height:70px;border-radius:50%;background:var(--acc);display:grid;place-items:center;border:5px solid var(--ink-3);z-index:2;transition:transform .4s}
+.p-card:hover .p-icon{transform:translate(-50%,-50%) rotate(-10deg) scale(1.1)}
+.p-icon svg{width:30px;height:30px;fill:#fff;stroke:#fff}
+.p-body{padding:3.2rem 1.6rem 1.8rem;text-align:center}
+.p-body h3{font-family:var(--font-brush);font-weight:400;font-size:1.5rem;color:var(--acc);letter-spacing:.03em}
+.p-body p{color:var(--gray);font-size:.92rem;line-height:1.75;margin-top:.7rem;font-weight:600}
+.p-tags{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.p-tags span{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);padding:.35rem .7rem;border-radius:999px}
+
+/* ===== Agenda ===== */
+#agenda{background:var(--paper);color:var(--ink)}
+#agenda .head{text-align:center;margin-bottom:2.6rem}
+#agenda .kicker{color:var(--green)}
+.tabs{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.6rem}
+.tab-btn{--acc:var(--orange);font-family:var(--font-body);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;padding:.85rem 1.7rem;border-radius:999px;border:2px solid #c9c4b8;background:transparent;color:#5a564e;cursor:pointer;transition:.35s}
+.tab-btn[data-day="d2"]{--acc:var(--blue)}
+.tab-btn[data-day="d3"]{--acc:var(--green)}
+.tab-btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.tab-btn.active{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.day-panel{display:none;max-width:820px;margin:0 auto}
+.day-panel.active{display:block}
+.day-panel[data-day="d1"]{--acc:var(--orange)} .day-panel[data-day="d2"]{--acc:var(--blue)} .day-panel[data-day="d3"]{--acc:var(--green)}
+.day-title{text-align:center;font-family:var(--font-brush);color:var(--acc);font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1.6rem}
+.slot{display:flex;align-items:center;gap:1.2rem;background:#fff;border-radius:16px;padding:1.1rem 1.4rem;margin-bottom:.9rem;border-left:6px solid var(--acc);box-shadow:0 6px 20px rgba(20,18,10,.08);transition:transform .3s,box-shadow .3s}
+.slot:hover{transform:translateX(8px);box-shadow:0 12px 28px rgba(20,18,10,.16)}
+.slot-time{font-family:var(--font-brush);font-size:1.25rem;color:var(--acc);min-width:70px}
+.slot-body h4{font-size:1rem;font-weight:800}
+.slot-body p{font-size:.8rem;color:#77726a;font-weight:600;margin-top:.15rem}
+.slot-tag{margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--acc);color:#fff;padding:.4rem .7rem;border-radius:999px;white-space:nowrap}
+
+/* ===== Entradas ===== */
+#entradas{background:var(--ink)}
+#entradas .head{text-align:center;max-width:620px;margin:0 auto 3.4rem}
+#entradas .kicker{color:var(--orange)}
+#entradas .sub{color:var(--gray);font-weight:600}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.3rem,3vw,2rem);align-items:stretch}
+.t-card{background:var(--ink-2);border:1px solid #2b2b2b;border-radius:22px;padding:2.3rem 1.8rem;display:flex;flex-direction:column;position:relative;transition:transform .4s,box-shadow .4s}
+.t-card:hover{transform:translateY(-10px);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.t-card h3{font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem}
+.t-card .price{font-size:clamp(2.6rem,5vw,3.4rem);font-weight:900;margin:.7rem 0 .2rem}
+.t-card .price small{font-size:.9rem;font-weight:700;color:var(--gray)}
+.t-card ul{list-style:none;margin:1.4rem 0 1.8rem;display:grid;gap:.75rem;flex:1}
+.t-card ul li{display:flex;gap:.6rem;font-size:.88rem;font-weight:600;color:#cfcfcf;align-items:flex-start}
+.t-card ul li::before{content:'✔';font-size:.72rem;color:var(--tc,var(--orange));border:1.5px solid var(--tc,var(--orange));border-radius:50%;width:18px;height:18px;min-width:18px;display:grid;place-items:center;margin-top:2px}
+.tc-o{--tc:var(--orange)} .tc-b{--tc:var(--blue-2)} .tc-g{--tc:var(--green-2)}
+.t-card.tc-o .price{color:var(--orange)} .t-card.tc-b .price{color:var(--blue-2)} .t-card.tc-g .price{color:var(--green-2)}
+.t-card.featured{border:2px solid transparent;background:linear-gradient(var(--ink-3),var(--ink-3)) padding-box,linear-gradient(120deg,var(--orange),var(--blue),var(--green),var(--orange)) border-box;background-size:100% 100%,300% 100%;animation:borderFlow 5s linear infinite;transform:scale(1.04)}
+.t-card.featured:hover{transform:scale(1.04) translateY(-10px)}
+@keyframes borderFlow{to{background-position:0 0,300% 0}}
+.t-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--brush-orange) center/100% 100% no-repeat;color:#fff;font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.75rem 1.6rem}
+
+/* ===== CTA banner ===== */
+.cta-banner{padding:clamp(5rem,10vw,8rem) 1.5rem;text-align:center;background:url('https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1b9f0896e-51ff-4361-bbfb-d9224997c845.png') center/cover no-repeat fixed;position:relative}
+.cta-banner::before{content:'';position:absolute;inset:0;background:rgba(5,5,8,.78)}
+.cta-inner{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.cta-inner h2{font-family:var(--font-brush);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.cta-inner h2 em{font-style:normal;color:var(--orange)}
+.cta-inner p{margin:1rem auto 2rem;color:#d8d8d8;font-weight:700;letter-spacing:.06em}
+
+/* ===== Footer ===== */
+footer{background:#0a0a0a;padding:4.5rem clamp(1.2rem,5vw,4rem) 0}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:2.6rem;padding-bottom:3rem}
+.foot-grid h4{font-weight:900;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;margin-bottom:1.2rem;color:#fff}
+.foot-grid h4 b{color:var(--orange)}
+.foot-brand p{color:var(--gray);font-size:.9rem;line-height:1.7;margin-top:1rem;font-weight:600}
+.foot-links a{display:block;color:var(--gray);font-weight:600;font-size:.88rem;padding:.32rem 0;transition:.3s}
+.foot-links a:hover{color:var(--orange);transform:translateX(6px)}
+.foot-contact p{color:var(--gray);font-size:.88rem;font-weight:600;padding:.3rem 0}
+#newsForm{display:flex;gap:.6rem;margin-top:.4rem}
+#newsForm input{flex:1;min-width:0;background:#161616;border:1.5px solid #2e2e2e;border-radius:12px;padding:.9rem 1.1rem;color:#fff;font-family:var(--font-body);font-weight:600;font-size:.88rem;outline:none;transition:border-color .3s}
+#newsForm input:focus{border-color:var(--blue)}
+#newsForm button{border-radius:12px;padding:.9rem 1.3rem}
+.socials{display:flex;gap:.7rem;margin-top:1.3rem}
+.socials a{width:42px;height:42px;border-radius:50%;border:1.5px solid #333;display:grid;place-items:center;font-weight:800;font-size:.72rem;color:var(--gray);transition:.35s}
+.socials a:hover{transform:translateY(-5px) rotate(8deg);color:#fff}
+.socials a:nth-child(1):hover{background:var(--orange);border-color:var(--orange)}
+.socials a:nth-child(2):hover{background:var(--blue);border-color:var(--blue)}
+.socials a:nth-child(3):hover{background:var(--green);border-color:var(--green)}
+.socials a:nth-child(4):hover{background:#c43; border-color:#c43}
+.foot-bottom{border-top:1px solid #1e1e1e;padding:1.4rem 0;text-align:center;color:#6d6d6d;font-size:.78rem;font-weight:600;letter-spacing:.06em}
+.foot-bottom b{color:var(--orange)}
+
+/* ===== Toast ===== */
+#toastZone{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:.6rem;align-items:center;pointer-events:none}
+.toast{background:#111;border:1.5px solid var(--orange);color:#fff;font-weight:700;font-size:.85rem;padding:.9rem 1.6rem;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.6);display:flex;gap:.6rem;align-items:center;white-space:nowrap}
+
+/* ===== Reveal / stagger ===== */
+.js .reveal{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in-view{opacity:1;transform:none}
+.js [data-stagger]>*{opacity:0;transform:translateY(46px)}
+
+/* ===== Responsive ===== */
+@media(max-width:1024px){
+  .pillars{grid-template-columns:repeat(3,1fr)}
+  .tickets{grid-template-columns:repeat(3,1fr)}
+  .t-card.featured{transform:scale(1.02)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  #menu{position:fixed;top:0;right:0;height:100vh;width:min(80vw,330px);background:#0c0c0c;flex-direction:column;justify-content:center;gap:1.6rem;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:1101;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+  #menu.open{transform:translateX(0)}
+  #menu a{font-size:1rem}
+  #burger{display:block}
+  .nav-cta{display:none}
+  .concept-grid{grid-template-columns:1fr}
+  .concept-visual{margin-top:2.2rem}
+  .pillars{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  .tickets{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+  .t-card.featured{transform:none}
+}
+@media(max-width:560px){
+  .slot{flex-wrap:wrap;gap:.5rem}
+  .slot-tag{margin-left:82px}
+  .foot-grid{grid-template-columns:1fr}
+  .cv-f1{right:0}.cv-f2{left:0}
+  .cta-banner{background-attachment:scroll}
+}
+</style>
 </head>
 <body>
 
-    <!-- HERO SECTION (Cabecera Principal) -->
-    <header class="hero">
-        <div class="hero-overlay">
-            <div class="container hero-content">
-                <!-- Reemplaza con tu logo recortado transparente -->
-                <img src="imagenes/logo-principal.png" alt="Origen Fest Logo" class="hero-logo">
-                <p class="hero-lema">COMIDA, MÚSICA Y DEPORTE <br> <span>QUE UNEN A ECUADOR</span></p>
-            </div>
+<div id="progressBar"></div>
+<div id="backdrop"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar">
+  <a class="brand" href="#inicio">
+    <img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1ac5896bd-a755-4772-a6fe-ddcec96c024b.png" alt="Origen Fest">
+    ORIGEN&nbsp;<b>FEST</b>
+  </a>
+  <nav id="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#concepto">Concepto</a>
+    <a href="#pilares">Pilares</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#entradas">Entradas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a href="#entradas" class="btn btn-primary nav-cta">🎟 Comprar</a>
+  <button id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div id="embers"></div>
+
+  <div class="hero-content">
+    <div class="logo-lockup">
+      <img class="emblem" src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1ac5896bd-a755-4772-a6fe-ddcec96c024b.png" alt="Emblema Origen Fest">
+      <h1 class="hero-title">
+        <span class="t-origen" id="tOrigen">ORIGEN</span>
+        <span class="t-fest" id="tFest">FEST</span>
+      </h1>
+    </div>
+
+    <p class="tagline">
+      <span class="tg c-orange">Comida,</span>
+      <span class="tg c-blue">Música</span>
+      <span class="tg">y</span>
+      <span class="tg c-green">Deporte</span>
+      <span class="tg tg-last">que unen a Ecuador</span>
+    </p>
+    <div class="tricolor"><i></i><i></i><i></i></div>
+
+    <div class="hero-meta">
+      <span class="chip"><span class="dot" style="background:var(--orange)"></span>12 – 14 Septiembre 2025</span>
+      <span class="chip"><span class="dot" style="background:var(--blue)"></span>Parque Bicentenario · Quito</span>
+      <span class="chip"><span class="dot" style="background:var(--green)"></span>3 días de fiesta</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#entradas" class="btn btn-primary">🎟️ Comprar Entradas</a>
+      <a href="#pilares" class="btn btn-ghost">Descubre más ↓</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><b data-count="30" data-prefix="+">0</b><span>Artistas</span></div>
+      <div class="stat"><b data-count="40" data-prefix="+">0</b><span>Food stalls</span></div>
+      <div class="stat"><b data-count="3">0</b><span>Escenarios</span></div>
+      <div class="stat"><b data-count="12" data-suffix="K">0</b><span>Asistentes</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="mq-group">
+      <b style="color:#fff">ORIGEN FEST</b><i>★</i><b style="color:var(--orange)">COMIDA</b><i>★</i><b style="color:var(--blue-2)">MÚSICA</b><i>★</i><b style="color:var(--green-2)">DEPORTE</b><i>★</i><b style="color:var(--orange)">¡VIVE LA EXPERIENCIA!</b><i>★</i><b style="color:var(--blue-2)">ECUADOR</b><i>★</i>
+    </div>
+    <div class="mq-group">
+      <b style="color:#fff">ORIGEN FEST</b><i>★</i><b style="color:var(--orange)">COMIDA</b><i>★</i><b style="color:var(--blue-2)">MÚSICA</b><i>★</i><b style="color:var(--green-2)">DEPORTE</b><i>★</i><b style="color:var(--orange)">¡VIVE LA EXPERIENCIA!</b><i>★</i><b style="color:var(--blue-2)">ECUADOR</b><i>★</i>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONCEPTO ============ -->
+<section class="section" id="concepto">
+  <div class="wrap concept-grid">
+    <div class="reveal">
+      <span class="kicker">Concepto</span>
+      <h2 class="sec-title">Un festival que celebra <span class="brush">nuestras raíces</span></h2>
+      <p class="lead">Origen Fest nace de todo lo que nos apasiona: la buena comida, la música que nos mueve y el deporte que nos une. Tres días donde Ecuador se encuentra alrededor del fuego, del ritmo y de la cancha.</p>
+      <p class="lead">Sabores que unen, ritmos que inspiran y pasión que nos mueve. Una experiencia para vivir en familia, con amigos y con todo el orgullo de ser ecuatorianos.</p>
+      <ul class="check-list">
+        <li class="li-o"><i>🔥</i>Maestros parrilleros y feria gastronómica de las 4 regiones.</li>
+        <li class="li-b"><i>🎵</i>Conciertos de artistas nacionales e internacionales.</li>
+        <li class="li-g"><i>⚽</i>Copa Origen: fútbol barrial, ecuavóley y partidos de leyendas.</li>
+      </ul>
+    </div>
+    <div class="concept-visual reveal">
+      <span class="cv-badge">100% <em>Ecuador</em></span>
+      <div class="cv-main"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1535108e4-ffcd-443e-9e34-edf0718c785a.png" alt="Gastronomía ecuatoriana a la parrilla"></div>
+      <div class="cv-float cv-f1"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1e6924ffa-9af5-49ea-9d0f-8d5fd23f41e0.png" alt="Concierto"></div>
+      <div class="cv-float cv-f2"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1b1f03d4e-e0ce-4c82-8f9d-2dc6b8c70e87.png" alt="Deporte"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILARES ============ -->
+<section class="section" id="pilares">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Nuestros pilares</span>
+      <h2 class="sec-title">Tres pasiones, <span class="brush">una fiesta</span></h2>
+      <p class="sub">Gastronomía, música y deporte: los tres corazones que laten al mismo ritmo en Origen Fest.</p>
+    </div>
+    <div class="pillars" data-stagger>
+      <article class="p-card pc-o">
+        <div class="p-img"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1535108e4-ffcd-443e-9e34-edf0718c785a.png" alt="Gastronomía"></div>
+        <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.2 3.42 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></div>
+        <div class="p-body">
+          <h3>Gastronomía</h3>
+          <p>El fuego enciende el sabor: parrilladas en vivo, hornados, ceviches y lo mejor de la cocina de Costa, Sierra y Amazonía.</p>
+          <div class="p-tags"><span>Parrilla</span><span>Food trucks</span><span>Cataduras</span></div>
         </div>
-    </header>
-
-    <!-- SECCIÓN INFORMACIÓN (Concepto y Pilares) -->
-    <main class="container info-section">
-        
-        <!-- Bloque Izquierdo: Identidad -->
-        <section class="info-block">
-            <div class="concepto">
-                <h2>CONCEPTO</h2>
-                <p>Un festival que celebra nuestras raíces y todo lo que nos apasiona: la buena comida, la música que nos mueve y el deporte que nos une.</p>
-            </div>
-            
-            <div class="paleta">
-                <h2>PALETA DE COLORES</h2>
-                <div class="colores-wrapper">
-                    <span class="circulo-color naranja"></span>
-                    <span class="circulo-color azul"></span>
-                    <span class="circulo-color verde"></span>
-                    <span class="circulo-color negro"></span>
-                </div>
-            </div>
-
-            <div class="tipografia">
-                <h2>TIPOGRAFÍA</h2>
-                <div class="tipo-wrapper">
-                    <p class="tipo-origen">ORIGEN</p>
-                    <p class="tipo-montserrat">Montserrat <span>Bold / Regular</span></p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bloque Central: Logo Circular de Apoyo -->
-        <section class="info-block centro">
-            <img src="imagenes/logo-circular.png" alt="Origen Fest Circular" class="logo-circular">
-        </section>
-
-        <!-- Bloque Derecho: Pilares y Lema Alterno -->
-        <section class="info-block">
-            <div class="pilares">
-                <h2>NUESTROS PILARES</h2>
-                <div class="pilares-wrapper">
-                    <div class="pilar">
-                        <img src="imagenes/icono-gastronomia.png" alt="Gastronomía" class="pilar-icono">
-                        <span class="pilar-titulo txt-naranja">GASTRONOMÍA</span>
-                    </div>
-                    <div class="pilar">
-                        <img src="imagenes/icono-musica.png" alt="Música" class="pilar-icono">
-                        <span class="pilar-titulo txt-azul">MÚSICA</span>
-                    </div>
-                    <div class="pilar">
-                        <img src="imagenes/icono-deporte.png" alt="Deporte" class="pilar-icono">
-                        <span class="pilar-titulo txt-verde">DEPORTE</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="lema-caja">
-                <h2>LEMA</h2>
-                <div class="lema-banner">
-                    <p>COMIDA, <span class="txt-azul">MÚSICA</span> Y DEPORTE <br> <span class="itálico">QUE UNEN A ECUADOR.</span></p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- SECCIÓN MERCHANDISING (Galería Inferior de Productos) -->
-    <footer class="merch-section">
-        <div class="container merch-grid">
-            <div class="merch-item"><img src="imagenes/banner-digital.png" alt="Banner Digital"></div>
-            <div class="merch-item"><img src="imagenes/camiseta.png" alt="Camiseta"></div>
-            <div class="merch-item"><img src="imagenes/gorra.png" alt="Gorra"></div>
-            <div class="merch-item"><img src="imagenes/credencial.png" alt="Credencial Staff"></div>
-            <div class="merch-item"><img src="imagenes/bandera.png" alt="Bandera"></div>
+      </article>
+      <article class="p-card pc-b">
+        <div class="p-img"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1e6924ffa-9af5-49ea-9d0f-8d5fd23f41e0.png" alt="Música"></div>
+        <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+        <div class="p-body">
+          <h3>Música</h3>
+          <p>Del andarito a la cumbia, del rock al urbano: tres escenarios con artistas que hacen vibrar al Ecuador entero.</p>
+          <div class="p-tags"><span>Conciertos</span><span>DJ sets</span><span>Batallas</span></div>
         </div>
-    </footer>
+      </article>
+      <article class="p-card pc-g">
+        <div class="p-img"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1b1f03d4e-e0ce-4c82-8f9d-2dc6b8c70e87.png" alt="Deporte"></div>
+        <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4.3 3.1-1.6 5H9.3l-1.6-5L12 7.5zM12 3v4.5M7.7 10.6L3.5 9.4M16.3 10.6l4.2-1.2M9.3 15.6L7 19.4M14.7 15.6l2.3 3.8"/></svg></div>
+        <div class="p-body">
+          <h3>Deporte</h3>
+          <p>La cancha es fiesta: copa de fútbol barrial, ecuavóley, partidos con leyendas y zonas para jugar en familia.</p>
+          <div class="p-tags"><span>Copa Origen</span><span>Ecuavóley</span><span>Leyendas</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
+<!-- ============ AGENDA ============ -->
+<section class="section" id="agenda">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Agenda</span>
+      <h2 class="sec-title">Tres días, <span class="brush">mil momentos</span></h2>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-day="d1">Día 1 · Fuego y Sabor</button>
+      <button class="tab-btn" data-day="d2">Día 2 · Ritmo y Luz</button>
+      <button class="tab-btn" data-day="d3">Día 3 · Pasión y Gol</button>
+    </div>
+
+    <div class="day-panel active" data-day="d1">
+      <p class="day-title">🔥 Viernes — Fuego y Sabor</p>
+      <div class="slot"><span class="slot-time">12:00</span><div class="slot-body"><h4>Apertura de puertas & pregón</h4><p>Escenario principal</p></div><span class="slot-tag">Todos</span></div>
+      <div class="slot"><span class="slot-time">13:30</span><div class="slot-body"><h4>Parrillada show: maestros del asado</h4><p>Zona gastronómica</p></div><span class="slot-tag">Comida</span></div>
+      <div class="slot"><span class="slot-time">16:00</span><div class="slot-body"><h4>Feria de sabores ecuatorianos</h4><p>Patio de las 4 regiones</p></div><span class="slot-tag">Comida</span></div>
+      <div class="slot"><span class="slot-time">19:00</span><div class="slot-body"><h4>Concierto: ritmos de la sierra</h4><p>Escenario Azul</p></div><span class="slot-tag">Música</span></div>
+      <div class="slot"><span class="slot-time">21:30</span><div class="slot-body"><h4>Noche de fuego y tambores</h4><p>Escenario principal</p></div><span class="slot-tag">Show</span></div>
+    </div>
+
+    <div class="day-panel" data-day="d2">
+      <p class="day-title">🎵 Sábado — Ritmo y Luz</p>
+      <div class="slot"><span class="slot-time">12:00</span><div class="slot-body"><h4>DJ set & bandas emergentes</h4><p>Escenario Verde</p></div><span class="slot-tag">Música</span></div>
+      <div class="slot"><span class="slot-time">15:00</span><div class="slot-body"><h4>Batalla de crews urbanas</h4><p>Plaza central</p></div><span class="slot-tag">Música</span></div>
+      <div class="slot"><span class="slot-time">18:00</span><div class="slot-body"><h4>Concierto: cumbia y marimba</h4><p>Escenario Azul</p></div><span class="slot-tag">Música</span></div>
+      <div class="slot"><span class="slot-time">21:00</span><div class="slot-body"><h4>Show principal: artista internacional</h4><p>Escenario principal</p></div><span class="slot-tag">Estelar</span></div>
+      <div class="slot"><span class="slot-time">23:00</span><div class="slot-body"><h4>Drone show & fiesta de luces</h4><p>Cielo del parque</p></div><span class="slot-tag">Show</span></div>
+    </div>
+
+    <div class="day-panel" data-day="d3">
+      <p class="day-title">⚽ Domingo — Pasión y Gol</p>
+      <div class="slot"><span class="slot-time">10:00</span><div class="slot-body"><h4>Copa Origen: fútbol barrial</h4><p>Cancha Norte</p></div><span class="slot-tag">Deporte</span></div>
+      <div class="slot"><span class="slot-time">13:00</span><div class="slot-body"><h4>Exhibición de ecuavóley</h4><p>Cancha Sur</p></div><span class="slot-tag">Deporte</span></div>
+      <div class="slot"><span class="slot-time">16:00</span><div class="slot-body"><h4>Final de la copa + premiación</h4><p>Cancha Norte</p></div><span class="slot-tag">Deporte</span></div>
+      <div class="slot"><span class="slot-time">18:30</span><div class="slot-body"><h4>Leyendas vs. aficionados</h4><p>Estadio Origen</p></div><span class="slot-tag">Estelar</span></div>
+      <div class="slot"><span class="slot-time">20:30</span><div class="slot-body"><h4>Cierre: fiesta tricolor</h4><p>Escenario principal</p></div><span class="slot-tag">Show</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTRADAS ============ -->
+<section class="section" id="entradas">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Entradas</span>
+      <h2 class="sec-title">Elige tu <span class="brush">experiencia</span></h2>
+      <p class="sub">Cupos limitados. Asegura tu lugar en la fiesta que une a Ecuador.</p>
+    </div>
+    <div class="tickets" data-stagger>
+      <article class="t-card tc-o">
+        <h3>Pase Día</h3>
+        <div class="price">$25<small>/persona</small></div>
+        <ul>
+          <li>Acceso a 1 día del festival</li>
+          <li>Zona gastronómica completa</li>
+          <li>1 bebida de bienvenida</li>
+          <li>Acceso a cancha recreativa</li>
+        </ul>
+        <button class="btn btn-ghost ticket-buy" data-pass="Pase Día">Comprar</button>
+      </article>
+      <article class="t-card tc-b featured">
+        <span class="t-badge">★ Más vendido ★</span>
+        <h3>Full Fest</h3>
+        <div class="price">$60<small>/persona</small></div>
+        <ul>
+          <li>Acceso a los 3 días</li>
+          <li>Todos los conciertos y shows</li>
+          <li>Zona Copa Origen</li>
+          <li>Camiseta oficial del festival</li>
+          <li>1 catadura gastronómica</li>
+        </ul>
+        <button class="btn btn-blue ticket-buy" data-pass="Full Fest">Comprar ahora</button>
+      </article>
+      <article class="t-card tc-g">
+        <h3>VIP Origen</h3>
+        <div class="price">$120<small>/persona</small></div>
+        <ul>
+          <li>Acceso a los 3 días + zona VIP</li>
+          <li>Degustación de parrilla premium</li>
+          <li>Meet & greet con artistas</li>
+          <li>Parqueo y lounge exclusivo</li>
+          <li>Kit Origen Fest edición limitada</li>
+        </ul>
+        <button class="btn btn-ghost ticket-buy" data-pass="VIP Origen">Comprar</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta-banner">
+  <div class="cta-inner reveal">
+    <h2>¡Vive la <em>experiencia</em>!</h2>
+    <p>SABORES QUE UNEN · RITMOS QUE INSPIRAN · PASIÓN QUE NOS MUEVE</p>
+    <div class="tricolor" style="margin-bottom:2rem"><i></i><i></i><i></i></div>
+    <a href="#entradas" class="btn btn-primary">🔥 Quiero mi entrada</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contacto">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#inicio"><img src="https://image.qwenlm.ai/public_source/60c83058-96a6-4207-a4e7-9861fd56e405/1ac5896bd-a755-4772-a6fe-ddcec96c024b.png" alt="">ORIGEN&nbsp;<b>FEST</b></a>
+      <p>Comida, música y deporte que unen a Ecuador. Un festival para celebrar nuestras raíces y todo lo que nos apasiona.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="X">x</a>
+        <a href="#" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+    <div>
+      <h4>Explora</h4>
+      <div class="foot-links">
+        <a href="#concepto">Concepto</a>
+        <a href="#pilares">Pilares</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#entradas">Entradas</a>
+      </div>
+    </div>
+    <div class="foot-contact">
+      <h4>Contacto</h4>
+      <p>📍 Parque Bicentenario, Quito</p>
+      <p>✉️ hola@origenfest.ec</p>
+      <p>📞 +593 99 123 4567</p>
+    </div>
+    <div>
+      <h4>No te pierdas nada</h4>
+      <p style="color:var(--gray);font-size:.85rem;font-weight:600;margin-bottom:1rem">Suscríbete y recibe el line-up, sorteos y preventas antes que nadie.</p>
+      <form id="newsForm">
+        <input type="email" required placeholder="tu@email.com" aria-label="Email">
+        <button class="btn btn-primary" type="submit">Unirme</button>
+      </form>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2025 <b>ORIGEN FEST</b> — Hecho con 🔥 en Ecuador · Comida, Música y Deporte que unen a Ecuador.</div>
+</footer>
+
+<div id="toastZone"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+const $  = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>Array.from(c.querySelectorAll(s));
+
+/* ---------- Navbar / progress ---------- */
+const navbar = $('#navbar'), progressBar = $('#progressBar');
+function onScroll(){
+  navbar.classList.toggle('scrolled', scrollY > 40);
+  const h = document.documentElement;
+  progressBar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- Mobile menu ---------- */
+const burger = $('#burger'), menu = $('#menu'), backdrop = $('#backdrop');
+function toggleMenu(open){
+  menu.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+  backdrop.classList.toggle('show', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', ()=>toggleMenu(!menu.classList.contains('open')));
+backdrop.addEventListener('click', ()=>toggleMenu(false));
+$$('#menu a').forEach(a=>a.addEventListener('click', ()=>toggleMenu(false)));
+
+/* ---------- Toast ---------- */
+function showToast(msg, color){
+  const zone = $('#toastZone');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.style.borderColor = color || 'var(--orange)';
+  t.innerHTML = msg;
+  zone.appendChild(t);
+  if(window.anime){
+    anime({targets:t, translateY:[60,0], opacity:[0,1], duration:600, easing:'easeOutBack(1.4)'});
+    anime({targets:t, translateY:[0,30], opacity:[1,0], delay:2400, duration:450, easing:'easeInCubic', complete:()=>t.remove()});
+  } else setTimeout(()=>t.remove(), 2600);
+}
+
+/* ---------- Split hero title ---------- */
+function splitLetters(el){
+  const txt = el.textContent.trim(); el.textContent = '';
+  for(const ch of txt){ const s = document.createElement('span'); s.className='ch'; s.textContent = ch; el.appendChild(s); }
+}
+splitLetters($('#tOrigen')); splitLetters($('#tFest'));
+
+/* ---------- Hero timeline (anime.js) ---------- */
+if(window.anime){
+  const tl = anime.timeline({easing:'easeOutExpo'});
+  tl.add({targets:'.emblem', opacity:[0,1], scale:[.2,1], rotate:[-16,0], duration:1100, easing:'easeOutElastic(1,.55)'})
+    .add({targets:'#tOrigen .ch', opacity:[0,1], translateY:[90,0], rotate:[10,0], scale:[.4,1], delay:anime.stagger(70), duration:900, easing:'easeOutElastic(1,.5)'}, '-=650')
+    .add({targets:'#tFest .ch', opacity:[0,1], translateY:[60,0], scale:[.3,1], delay:anime.stagger(100), duration:800, easing:'easeOutBack(1.7)'}, '-=650')
+    .add({targets:'.tagline .tg', opacity:[0,1], translateY:[28,0], delay:anime.stagger(110), duration:700}, '-=450')
+    .add({targets:'.tricolor i', scaleX:[0,1], delay:anime.stagger(120), duration:600, easing:'easeOutCubic'}, '-=350')
+    .add({targets:'.hero-meta .chip', opacity:[0,1], translateY:[20,0], delay:anime.stagger(100), duration:600}, '-=400')
+    .add({targets:'.hero-cta .btn', opacity:[0,1], scale:[.6,1], delay:anime.stagger(120), duration:700, easing:'easeOutBack(1.6)'}, '-=400')
+    .add({targets:'.stat', opacity:[0,1], translateY:[34,0], delay:anime.stagger(110), duration:700}, '-=400')
+    .add({targets:'.scroll-hint', opacity:[0,1], duration:600}, '-=300');
+
+  /* Emblem float loop */
+  anime({targets:'.emblem', translateY:[0,-14], direction:'alternate', loop:true, easing:'easeInOutSine', duration:2600, delay:1400});
+
+  /* Floating embers */
+  const embersBox = $('#embers');
+  const cols = ['#F1561C','#FFB347','#F1561C','#ffd28f','#F1561C'];
+  for(let i=0;i<28;i++){
+    const spark = document.createElement('span');
+    spark.className = 'ember';
+    const size = 2 + Math.random()*5;
+    spark.style.width = spark.style.height = size + 'px';
+    spark.style.left = (Math.random()*100) + '%';
+    spark.style.background = cols[i % cols.length];
+    embersBox.appendChild(spark);
+    anime({
+      targets: spark,
+      translateY: [20, -(innerHeight*0.85 + Math.random()*220)],
+      translateX: [0, (Math.random()*180 - 90)],
+      opacity: [0,.95,0],
+      scale: [1,.3],
+      duration: 5000 + Math.random()*6000,
+      delay: Math.random()*5000,
+      loop: true,
+      easing: 'easeOutSine'
+    });
+  }
+}
+
+/* ---------- Counters ---------- */
+function animateCount(el){
+  const target = parseFloat(el.dataset.count);
+  const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  if(!window.anime){ el.textContent = pre + target + suf; return; }
+  const obj = {v:0};
+  anime({targets:obj, v:target, duration:2200, easing:'easeOutExpo', update:()=>{ el.textContent = pre + Math.round(obj.v) + suf; }});
+}
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    const el = entry.target;
+    el.classList.add('in-view');
+    if(el.hasAttribute('data-count')) animateCount(el);
+    if(el.hasAttribute('data-stagger')){
+      const kids = $$(':scope > *', el);
+      if(window.anime){
+        anime({targets:kids, opacity:[0,1], translateY:[46,0], scale:[.96,1], delay:anime.stagger(130), duration:850, easing:'easeOutCubic'});
+      } else kids.forEach(k=>{k.style.opacity=1; k.style.transform='none';});
+    }
+    if(el.id === 'agenda' && !agendaAnimated){ agendaAnimated = true; setDay('d1'); }
+    io.unobserve(el);
+  });
+},{threshold:.15});
+$$('.reveal, [data-stagger], [data-count], #agenda').forEach(el=>io.observe(el));
+
+/* ---------- Agenda tabs ---------- */
+let agendaAnimated = false;
+const tabBtns = $$('.tab-btn');
+function setDay(day){
+  tabBtns.forEach(b=>b.classList.toggle('active', b.dataset.day === day));
+  $$('.day-panel').forEach(p=>{
+    const on = p.dataset.day === day;
+    p.classList.toggle('active', on);
+    if(on && window.anime){
+      anime({targets:p.querySelectorAll('.slot'), opacity:[0,1], translateX:[-32,0], delay:anime.stagger(80), duration:550, easing:'easeOutCubic'});
+    }
+  });
+}
+tabBtns.forEach(b=>b.addEventListener('click', ()=>setDay(b.dataset.day)));
+
+/* ---------- Tickets ---------- */
+const passColors = {'Pase Día':'var(--orange)','Full Fest':'var(--blue)','VIP Origen':'var(--green)'};
+$$('.ticket-buy').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const pass = btn.dataset.pass;
+    showToast('🎟️ <b>&nbsp;'+pass+'&nbsp;</b> seleccionado — ¡redirigiendo a pago seguro!', passColors[pass]);
+    if(window.anime) anime({targets:btn, scale:[1,.92,1.06,1], duration:500, easing:'easeOutElastic(1,.6)'});
+  });
+});
+
+/* ---------- Newsletter ---------- */
+$('#newsForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  showToast('✅ ¡Listo! Te llegarán todas las novedades de Origen Fest.', 'var(--green)');
+  e.target.reset();
+});
+</script>
 </body>
 </html>
